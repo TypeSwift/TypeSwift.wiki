@@ -1,6 +1,3 @@
-
-# Function Extraction with ts-morph
-
 ## Introduction
 This section provides a detailed explanation of how SwiftGen uses `ts-morph` to extract function declarations from TypeScript files. These extracted functions are then converted and included in the generated Swift code.
 
@@ -90,8 +87,3 @@ inputFiles.forEach((filePath: string) => {
 ```
 
 The combined functions are then used in the Swift code generation process.
-
-## Conclusion
-Using `ts-morph` for function extraction in TypeScript provides a robust method to analyze and manipulate your source code programmatically. This functionality is crucial to SwiftGen's ability to convert TypeScript code into Swift code.
-
-For more detailed information on `ts-morph` and its capabilities, refer to the [ts-morph documentation](https://ts-morph.com/).
