@@ -27,7 +27,7 @@ function initializeProject(filePath: string) {
 # Extracting Variables
 The core function for extracting variable declarations is `extractVariables`. This function retrieves all variable statements from the source file and maps each declaration to its name.
 
-### Code Implementation
+## Code Implementation
 
 Here is the complete implementation of the `extractVariables` function:
 
@@ -38,7 +38,7 @@ function extractVariables(sourceFile: any) {
 }
 ```
 
-### Explanation
+## Explanation
 - **getVariableStatements**: This method retrieves all variable statement nodes in the source file.
 - **flatMap**: This method flattens the array of variable statements into an array of individual declarations.
 - **getDeclarations**: This method retrieves all declarations within a variable statement.
@@ -78,7 +78,7 @@ inputFiles.forEach((filePath: string) => {
 # Extracting Functions
 The main function for extracting function declarations is `extractFunctions`. This function retrieves all function nodes in the source file and maps them to an object containing the function name, parameters, and type parameters.
 
-### Code Implementation
+## Code Implementation
 
 Here is the complete implementation of the `extractFunctions` function:
 
@@ -96,7 +96,7 @@ function extractFunctions(sourceFile: any) {
 }
 ```
 
-### Explanation
+## Explanation
 - **getFunctions**: This method retrieves all function nodes in the source file.
 - **map**: This method maps each function node to an object containing its details.
 - **getName**: Retrieves the name of the function.
