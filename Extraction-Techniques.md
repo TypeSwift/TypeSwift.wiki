@@ -189,7 +189,7 @@ function extractTypeAliases(sourceFile: any) {
   - **getTypeAtLocation**: Retrieves the type of the property at the specified location.
   - **getText**: Retrieves the text representation of the type.
 
-## Usage Example
+### Usage Example
 To use the `extractEnums` and `extractTypeAliases` functions, follow these steps:
 
 1. Initialize the project with the source file.
@@ -206,7 +206,7 @@ console.log(typeAliases);
 
 This will log arrays of objects, each representing an enum or type alias found in the specified TypeScript file.
 
-## Integrating with SwiftGen
+### Integrating with SwiftGen
 In SwiftGen, after extracting enums and type aliases, these are combined with other extracted elements (variables, functions) to generate the Swift code.
 
 ```typescript
