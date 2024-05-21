@@ -1,8 +1,5 @@
-
-# SwiftGen Project Documentation
-
 ## Overview
-SwiftGen is a tool designed to convert TypeScript code into Swift code. This documentation provides a detailed overview of the extraction process used by SwiftGen to convert TypeScript variables, functions, enums, and type aliases into their Swift equivalents.
+SwiftGen is a tool designed to convert TypeScript code into Swift code. This documentation provides a detailed overview of the extraction process used by SwiftGen to convert TypeScript variables, functions, enums and type aliases into their Swift equivalents.
 
 ## Configuration
 The tool reads its configuration from a `config.json` file. Make sure this file is correctly set up before running SwiftGen. Below is an example of what the configuration file should look like:
