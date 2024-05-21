@@ -25,6 +25,7 @@ Welcome to the TypeSwift wiki!
     2. [Arrays and Optional Parameters](https://github.com/TypeSwift/TypeSwift/wiki/Generation-Schema-by-Example#arrays-and-optional-parameters)
     3. [Enums and Complex Types](https://github.com/TypeSwift/TypeSwift/wiki/Generation-Schema-by-Example#enums-and-complex-types)
     4. [Objects and Type Aliases](https://github.com/TypeSwift/TypeSwift/wiki/Generation-Schema-by-Example#objects-and-type-aliases)
+
   6. [SwiftGen](https://github.com/TypeSwift/TypeSwift/wiki/SwiftGen)
     1. [Overview](https://github.com/TypeSwift/TypeSwift/wiki/SwiftGen#overview)
     2. [Configuration](https://github.com/TypeSwift/TypeSwift/wiki/SwiftGen#configuration)
