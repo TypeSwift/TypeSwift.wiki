@@ -135,3 +135,91 @@ inputFiles.forEach((filePath: string) => {
   }
 });
 ```
+
+## Extracting Enums
+The `extractEnums` function retrieves all enum nodes in the source file and maps them to an object containing the enum name and its members.
+
+### Code Implementation
+
+Here is the complete implementation of the `extractEnums` function:
+
+```typescript
+function extractEnums(sourceFile: any) {
+  return sourceFile.getEnums().map((enumDecl: any) => ({
+    name: enumDecl.getName(),
+    members: enumDecl.getMembers().map((member: any) => member.getName())
+  }));
+}
+```
+
+### Explanation
+- **getEnums**: Retrieves all enum nodes in the source file.
+- **map**: Maps each enum node to an object containing its details.
+- **getName**: Retrieves the name of the enum.
+- **getMembers**: Retrieves all members of the enum.
+  - **getName**: Retrieves the name of each enum member.
+
+## Extracting Type Aliases
+The `extractTypeAliases` function retrieves all type alias nodes in the source file and maps them to an object containing the type alias name and its properties.
+
+### Code Implementation
+
+Here is the complete implementation of the `extractTypeAliases` function:
+
+```typescript
+function extractTypeAliases(sourceFile: any) {
+  return sourceFile.getTypeAliases().map((alias: any) => ({
+    name: alias.getName(),
+    properties: alias.getTypeNode().getType().getProperties().map((prop: any) => ({
+      name: prop.getName(),
+      type: convertType(prop.getTypeAtLocation(prop.getDeclarations()[0]).getText())
+    }))
+  }));
+}
+```
+
+### Explanation
+- **getTypeAliases**: Retrieves all type alias nodes in the source file.
+- **map**: Maps each type alias node to an object containing its details.
+- **getName**: Retrieves the name of the type alias.
+- **getTypeNode**: Retrieves the type node of the alias.
+- **getType**: Retrieves the type of the node.
+- **getProperties**: Retrieves all properties of the type.
+  - **getName**: Retrieves the name of each property.
+  - **getTypeAtLocation**: Retrieves the type of the property at the specified location.
+  - **getText**: Retrieves the text representation of the type.
+
+## Usage Example
+To use the `extractEnums` and `extractTypeAliases` functions, follow these steps:
+
+1. Initialize the project with the source file.
+2. Call `extractEnums` and `extractTypeAliases` with the initialized source file.
+
+```typescript
+const sourceFile = initializeProject("path/to/your/file.ts");
+const enums = extractEnums(sourceFile);
+const typeAliases = extractTypeAliases(sourceFile);
+
+console.log(enums);
+console.log(typeAliases);
+```
+
+This will log arrays of objects, each representing an enum or type alias found in the specified TypeScript file.
+
+## Integrating with SwiftGen
+In SwiftGen, after extracting enums and type aliases, these are combined with other extracted elements (variables, functions) to generate the Swift code.
+
+```typescript
+let combinedEnums: any[] = [];
+let combinedTypeAliases: any[] = [];
+
+inputFiles.forEach((filePath: string) => {
+  try {
+    const sourceFile = initializeProject(filePath);
+    combinedEnums = combinedEnums.concat(extractEnums(sourceFile));
+    combinedTypeAliases = combinedTypeAliases.concat(extractTypeAliases(sourceFile));
+  } catch (error) {
+    console.error(`Error processing file ${filePath}:`, error);
+  }
+});
+```
