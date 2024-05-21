@@ -2,7 +2,6 @@
 This section provides a detailed explanation of how SwiftGen uses `ts-morph` to extract function declarations from TypeScript files. These extracted functions are then converted and included in the generated Swift code.
 
 ## Setting Up `ts-morph`
-Ensure you have `ts-morph` installed in your project. If not, you can install it using npm:
 
 ```bash
 npm install ts-morph
