@@ -1,19 +1,19 @@
-# Introduction
+## Introduction
 This section provides a detailed explanation of how SwiftGen uses `ts-morph` to extract function declarations from TypeScript files. These extracted functions are then converted and included in the generated Swift code.
 
-## Setting Up `ts-morph`
+### Setting Up `ts-morph`
 
 ```bash
 npm install ts-morph
 ```
 
-Import `ts-morph` in your TypeScript file to access its functionalities.
+Import `ts-morph` into your TypeScript project
 
 ```typescript
 import { Project } from "ts-morph";
 ```
 
-## Initializing the Project
+### Initializing the Project
 Initialize a new project with `ts-morph` and add the source files that you want to process.
 
 ```typescript
@@ -23,10 +23,10 @@ function initializeProject(filePath: string) {
 }
 ```
 
-# Extracting Variables
+## Extracting Variables
 The core function for extracting variable declarations is `extractVariables`. This function retrieves all variable statements from the source file and maps each declaration to its name.
 
-## Code Implementation
+### Code Implementation
 
 Here is the complete implementation of the `extractVariables` function:
 
@@ -37,13 +37,13 @@ function extractVariables(sourceFile: any) {
 }
 ```
 
-## Explanation
+### Explanation
 - **getVariableStatements**: This method retrieves all variable statement nodes in the source file.
 - **flatMap**: This method flattens the array of variable statements into an array of individual declarations.
 - **getDeclarations**: This method retrieves all declarations within a variable statement.
 - **getName**: This method retrieves the name of each variable declaration.
 
-## Usage Example
+### Usage Example
 To use the `extractVariables` function, follow these steps:
 
 1. Initialize the project with the source file.
@@ -57,7 +57,7 @@ console.log(variables);
 
 This will log an array of variable names found in the specified TypeScript file.
 
-## Integrating with SwiftGen
+### Integrating with SwiftGen
 In SwiftGen, after extracting variables, these are combined with other extracted elements (functions, enums, type aliases) to generate the Swift code.
 
 ```typescript
@@ -74,10 +74,10 @@ inputFiles.forEach((filePath: string) => {
 ```
 
 
-# Extracting Functions
+## Extracting Functions
 The main function for extracting function declarations is `extractFunctions`. This function retrieves all function nodes in the source file and maps them to an object containing the function name, parameters, and type parameters.
 
-## Code Implementation
+### Code Implementation
 
 Here is the complete implementation of the `extractFunctions` function:
 
@@ -95,7 +95,7 @@ function extractFunctions(sourceFile: any) {
 }
 ```
 
-## Explanation
+### Explanation
 - **getFunctions**: This method retrieves all function nodes in the source file.
 - **map**: This method maps each function node to an object containing its details.
 - **getName**: Retrieves the name of the function.
@@ -106,7 +106,7 @@ function extractFunctions(sourceFile: any) {
   - **getInitializer**: Retrieves the default value of the parameter, if any.
 - **getTypeParameters**: Retrieves all type parameters of the function.
 
-## Usage Example
+### Usage Example
 To use the `extractFunctions` function, follow these steps:
 
 1. Initialize the project with the source file.
@@ -120,7 +120,7 @@ console.log(functions);
 
 This will log an array of objects, each representing a function found in the specified TypeScript file.
 
-## Integrating with SwiftGen
+### Integrating with SwiftGen
 In SwiftGen, after extracting functions, these are combined with other extracted elements (variables, enums, type aliases) to generate the Swift code.
 
 ```typescript
