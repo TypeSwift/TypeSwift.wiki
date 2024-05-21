@@ -132,6 +132,3 @@ writeSwiftCodeToFile(swiftCode, config.outputDir, config.outputFileName, config.
 
 console.log("SwiftGen completed.");
 ```
-
-## Conclusion
-This documentation outlines the core functionality of SwiftGen. By following the steps provided, you can successfully extract TypeScript constructs and convert them into Swift code. For more details on the utility functions used (`readConfig`, `writeSwiftCodeToFile`, `getAllFiles`, and `generateSwiftCode`), refer to the corresponding source files.
